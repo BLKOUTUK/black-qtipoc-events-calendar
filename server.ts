@@ -17,7 +17,7 @@ app.use(express.json());
 // Fire-and-forget; a logging failure never touches the page.
 // Bot filter (29 Nov 2026): classify on arrival, store only a flag and a short reason, never the
 // user agent. Crawlers had swamped the log (news peaked 01-05 UK time across many articles).
-const BOT_UA = /(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview|headless|phantomjs|lighthouse|pingdom|uptime|monitor|statuscake|python|curl|wget|httpclient|go-http|axios|node-fetch|undici|okhttp|java\/|libwww|scrapy|ahrefs|semrush|mj12|petalbot|bytespider|gptbot|claude|ccbot|perplexity|amazonbot|applebot|yandex|baidu|duckduck|seoagent)/i;
+const BOT_UA = /(googlebot|bingbot|chatgpt|oai-search|meta-external|mistral|cohere|bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview|headless|phantomjs|lighthouse|pingdom|uptime|monitor|statuscake|python|curl|wget|httpclient|go-http|axios|node-fetch|undici|okhttp|java\/|libwww|scrapy|ahrefs|semrush|mj12|petalbot|bytespider|gptbot|claude|ccbot|perplexity|amazonbot|applebot|yandex|baidu|duckduck|seoagent)/i;
 function botReason(req: express.Request): string | null {
   const ua = String(req.headers['user-agent'] || '');
   if (!ua) return 'no-ua';
