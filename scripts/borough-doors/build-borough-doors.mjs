@@ -50,7 +50,7 @@ const slugify = (b) => String(b ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
 const placesIn = (slug) => placesAll.filter((pl) => pl.published && slugify(pl.borough) === slug);
 const DATA = join(HERE, 'data');
 // The shared constellation footer (one source for every BLKOUT site). Read at build time
-// and emitted verbatim after the door's own footer; the markers let sync.py refresh it.
+// and emitted verbatim after the door's closing band (the page's only footer, 29 Nov 2026); the markers let sync.py refresh it.
 // "New on BLKOUT Local" (12 Nov 2026): one strip under every door's hero announcing the events-door
 // links and the Birmingham door. One copy for all doors; Birmingham gets its own last line. Remove
 // or rewrite here when it stops being new.
@@ -1313,9 +1313,8 @@ ${d.noindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<meta pro
   .rollcall-note{max-width:58ch}
   .rollcall .field{max-height:none}
 
-  footer{padding:4.5rem 0 7rem; color:var(--dim)}
-  footer .line{max-width:60ch}
-  footer nav{display:flex; flex-wrap:wrap; gap:1.4rem; margin:1.5rem 0}
+  .door-end{padding:2.5rem 0 2.75rem; color:var(--dim)}
+  .door-end-k{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.6875rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin:0}
   .checked{font-size:.8rem; text-transform:uppercase; letter-spacing:.1em}
   .neighbours{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem}
   .neighbours a,.neighbours span{border:1px solid var(--line); padding:.35rem .9rem; font-size:.85rem; color:var(--dim)}
@@ -1487,12 +1486,11 @@ ${indexItems.map(([id, label]) => `  <a href="#${id}">${esc(label)}</a>`).join('
 ${body}
 </main>
 
-<footer>
-  <p class="line">${esc(d.footer.line)}</p>
-  <nav>${d.footer.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(' ')}</nav>
+<section class="door-end" aria-label="Neighbouring boroughs">
 ${
   d.neighbours?.length
-    ? `  <div class="neighbours">${d.neighbours
+    ? `  <p class="door-end-k">Neighbouring boroughs</p>
+  <div class="neighbours">${d.neighbours
         .map((nb) =>
           existingSlugs.has(nb.slug)
             ? `<a href="../${esc(nb.slug)}/">${esc(nb.name)}</a>`
@@ -1502,7 +1500,7 @@ ${
     : ''
 }
   <p class="checked">Listings checked ${esc(d.lastChecked)}. When it's quiet, we say so — nothing here is padded.</p>
-</footer>
+</section>
 
 </div>
 ${CONSTELLATION}

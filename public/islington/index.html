@@ -565,9 +565,8 @@
   .rollcall-note{max-width:58ch}
   .rollcall .field{max-height:none}
 
-  footer{padding:4.5rem 0 7rem; color:var(--dim)}
-  footer .line{max-width:60ch}
-  footer nav{display:flex; flex-wrap:wrap; gap:1.4rem; margin:1.5rem 0}
+  .door-end{padding:2.5rem 0 2.75rem; color:var(--dim)}
+  .door-end-k{font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.6875rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin:0}
   .checked{font-size:.8rem; text-transform:uppercase; letter-spacing:.1em}
   .neighbours{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem}
   .neighbours a,.neighbours span{border:1px solid var(--line); padding:.35rem .9rem; font-size:.85rem; color:var(--dim)}
@@ -1143,19 +1142,20 @@
   </section>
 </main>
 
-<footer>
-  <p class="line">BLKOUT is a member-owned Community Benefit Society for Black queer men in the UK. One platform, many local pages, and this one is Islington's.</p>
-  <nav><a href="https://blkoutuk.com">blkoutuk.com</a> <a href="https://events.blkoutuk.com">Events across the UK</a> <a href="https://blkouthub.com">BLKOUTHUB</a></nav>
+<section class="door-end" aria-label="Neighbouring boroughs">
+  <p class="door-end-k">Neighbouring boroughs</p>
   <div class="neighbours"><a href="../camden/">Camden</a><a href="../haringey/">Haringey</a><a href="../hackney/">Hackney</a><span>City of London</span><a href="../croydon/">Croydon — the first local page</a></div>
   <p class="checked">Listings checked 12 October 2026. When it's quiet, we say so — nothing here is padded.</p>
-</footer>
+</section>
 
 </div>
 <!-- constellation-nav:start (source: blkout/platform/packages/constellation-nav/fragment.html; sync with sync.mjs, don't edit in place) -->
 <footer id="constellation-nav" aria-label="The BLKOUT constellation">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <style>
-#constellation-nav{background:#0a0a14;color:#f5f1e8;font-family:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;padding:2.25rem 1.25rem 1.75rem;border-top:1px solid rgba(212,175,55,.35);line-height:1.45;text-align:left}
+#constellation-nav{background:#0a0a14;color:#f5f1e8;font-family:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;font-style:normal;letter-spacing:normal;background-image:none;position:relative;isolation:isolate;z-index:1;padding:2.25rem 1.25rem 1.75rem;border-top:1px solid rgba(212,175,55,.35);line-height:1.45;text-align:left}
 #constellation-nav *{box-sizing:border-box}
+#constellation-nav a{text-decoration:none;border:0}
 #constellation-nav a:focus-visible{outline:2px solid #FFD700;outline-offset:3px}
 #constellation-nav .cx-wrap{max-width:72rem;margin:0 auto}
 #constellation-nav .cx-kicker{margin:0 0 1rem;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.6875rem;letter-spacing:.3em;text-transform:uppercase;color:#D4AF37;font-weight:500}
@@ -1171,7 +1171,8 @@
 #constellation-nav .cx-legal p{margin:0}
 #constellation-nav .cx-links{list-style:none;margin:0 0 .85rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-size:.8rem}
 #constellation-nav .cx-links a{color:rgba(245,241,232,.85);text-decoration:none;font-weight:400}
-#constellation-nav .cx-legal a{color:#a8a195}
+#constellation-nav .cx-legal p a{color:#a8a195;text-decoration:underline}
+#constellation-nav .cx-links a{text-decoration:none}
 #constellation-nav .cx-legal a:hover,#constellation-nav .cx-legal a:focus{color:#FFD700;text-decoration:underline}
 </style>
 <div class="cx-wrap">
@@ -1189,7 +1190,7 @@
 <li><a href="https://oomf.blkoutuk.com/">BLKOUT Heroes</a><span>An interactive Afrofuturist comic</span></li>
 <li><a href="https://blkouthub.com/">BLKOUTHUB</a><span>The members' space</span></li>
 </ul>
-<p class="cx-kicker">BLKOUT Local: 15 doors open so far</p>
+<p class="cx-kicker">BLKOUT Local: 15 doors open so&nbsp;far</p>
 <ul class="cx-doors">
 <li><a href="https://events.blkoutuk.com/birmingham/">Birmingham</a></li>
 <li><a href="https://events.blkoutuk.com/brent/">Brent</a></li>
