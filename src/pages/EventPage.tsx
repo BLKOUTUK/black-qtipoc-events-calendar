@@ -11,7 +11,6 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, CalendarPlus, ExternalLink, MapPin, Navigation, Share2, Video } from 'lucide-react';
 import Header from '../components/Header';
-import Footer from '../components/Footer';
 import { fetchGathering } from '../services/surfaceService';
 import { doorPath } from '../lib/eventLink';
 import { Gathering } from '../types/surface';
@@ -173,7 +172,6 @@ export function EventPage() {
             </>
           )}
         </main>
-        <Footer />
       </div>
     );
   }
@@ -327,7 +325,6 @@ export function EventPage() {
         </p>
       </main>
 
-      <Footer />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { doorSlugs } from '../data/places';
 import { Gathering, Opening, PageNote } from '../types/surface';
 import { publishedPlaces, heldPlacesCount } from '../data/places';
 import Header from '../components/Header';
-import Footer from '../components/Footer';
+import NewsletterSignup from '../components/NewsletterSignup';
 import { Surface } from '../components/surface/Surface';
 
 // Deferred — loaded on demand (modals).
@@ -158,7 +158,9 @@ export function SurfacePage({ initialSection, openOpeningForm = false }: Surface
         />
       )}
 
-      <Footer />
+      <div className="max-w-3xl mx-auto px-4 my-12">
+        <NewsletterSignup />
+      </div>
 
       {/* Modals — lazy-loaded on demand */}
       <Suspense fallback={<LazyFallback />}>
