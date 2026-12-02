@@ -19,8 +19,12 @@ function rest(pathAndQuery: string, init: RequestInit = {}) {
   });
 }
 
-async function stamp(id: string, note: string) {
-  const w = await rest(`event_interest?id=eq.${id}`, {
+// 2 Dec 2026: the shop's drop reservations (drop_interest) carry the same box and columns.
+const TABLES = ['event_interest', 'drop_interest'] as const;
+type Table = (typeof TABLES)[number];
+
+async function stamp(table: Table, id: string, note: string) {
+  const w = await rest(`${table}?id=eq.${id}`, {
     method: 'PATCH',
     headers: { Prefer: 'return=minimal' },
     body: JSON.stringify({ newsletter_synced_at: new Date().toISOString(), newsletter_sync_note: note }),
@@ -29,9 +33,20 @@ async function stamp(id: string, note: string) {
 }
 
 export async function syncNewsletterOptIns(limit = 25): Promise<{ checked: number; added: number; failed: string[] }> {
+  const total = { checked: 0, added: 0, failed: [] as string[] };
+  for (const t of TABLES) {
+    const r = await syncTable(t, limit);
+    total.checked += r.checked;
+    total.added += r.added;
+    total.failed.push(...r.failed.map((f) => `${t} ${f}`));
+  }
+  return total;
+}
+
+async function syncTable(table: Table, limit: number): Promise<{ checked: number; added: number; failed: string[] }> {
   if (!SUPABASE_URL || !SERVICE_KEY) throw new Error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY missing');
-  const r = await rest(`event_interest?select=id,email,name&newsletter_opt_in=is.true&newsletter_synced_at=is.null&order=signed_up_at.asc&limit=${limit}`);
-  if (!r.ok) throw new Error(`event_interest read ${r.status}: ${await r.text()}`);
+  const r = await rest(`${table}?select=id,email,name&newsletter_opt_in=is.true&newsletter_synced_at=is.null&order=signed_up_at.asc&limit=${limit}`);
+  if (!r.ok) throw new Error(`${table} read ${r.status}: ${await r.text()}`);
   const rows = (await r.json()) as { id: string; email: string | null; name: string | null }[];
   if (!rows.length) return { checked: 0, added: 0, failed: [] };
 
@@ -45,7 +60,7 @@ export async function syncNewsletterOptIns(limit = 25): Promise<{ checked: numbe
   const failed: string[] = [];
   for (const row of rows) {
     if (!row.email || !row.email.includes('@')) {
-      await stamp(row.id, 'FAILED no email');
+      await stamp(table, row.id, 'FAILED no email');
       failed.push(`${row.id}: no email`);
       continue;
     }
@@ -60,12 +75,12 @@ export async function syncNewsletterOptIns(limit = 25): Promise<{ checked: numbe
       if (res.ok) {
         let id = '';
         try { id = String(JSON.parse(body).id ?? ''); } catch {}
-        await stamp(row.id, `sendfox contact ${id || '?'} → list ${NEWSLETTER_LIST}`);
+        await stamp(table, row.id, `sendfox contact ${id || '?'} → list ${NEWSLETTER_LIST}`);
         added++;
       } else if (res.status === 429 || res.status >= 500) {
         failed.push(`${row.id}: sendfox ${res.status} (will retry)`);
       } else {
-        await stamp(row.id, `FAILED sendfox ${res.status}: ${body.slice(0, 200)}`);
+        await stamp(table, row.id, `FAILED sendfox ${res.status}: ${body.slice(0, 200)}`);
         failed.push(`${row.id}: sendfox ${res.status}`);
       }
     } catch (e) {
