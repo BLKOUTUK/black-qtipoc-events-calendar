@@ -14,6 +14,7 @@ import Header from '../components/Header';
 import { fetchGathering } from '../services/surfaceService';
 import { doorPath } from '../lib/eventLink';
 import { Gathering } from '../types/surface';
+import { MoreLikeThis } from '../components/surface/MoreLikeThis';
 
 // Same markers as GatheringCard: intent, never subject matter.
 const ADULTS_ONLY_TAGS = ['18+', 'adults only', 'adult', '18 plus', 'over 18', 'kink', 'fetish', 'play party', 'nsfw'];
@@ -319,6 +320,8 @@ export function EventPage() {
             ))}
           </div>
         )}
+
+        <MoreLikeThis gathering={g} />
 
         <p className="text-xs text-[#f5f1e8]/50 border-t border-[#f5f1e8]/10 pt-6">
           Listed on BLKOUT Events and checked by a person. Something wrong with this listing? Email hello@blkoutuk.com.

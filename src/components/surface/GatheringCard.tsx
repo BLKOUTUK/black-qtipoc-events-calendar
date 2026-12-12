@@ -4,6 +4,8 @@ import { Gathering } from '../../types/surface';
 
 interface GatheringCardProps {
   gathering: Gathering;
+  /** For the 'If you liked this' strip: no borough link, no organiser line when the venue repeats it, footer pinned to the card's foot. */
+  compact?: boolean;
 }
 
 // Adults-only marker — matches intent, never subject matter (see EventCard.tsx for the
@@ -46,9 +48,11 @@ function formatCost(cost: string | null): string {
   return trimmed;
 }
 
-export function GatheringCard({ gathering }: GatheringCardProps) {
+export function GatheringCard({ gathering, compact = false }: GatheringCardProps) {
   const adultsOnly = isAdultsOnly(gathering.tags);
-  const door = doorPath(gathering.borough);
+  const door = compact ? null : doorPath(gathering.borough);
+  const org = gathering.organizer.trim();
+  const showOrganiser = !(compact && org && gathering.location.trim().toLowerCase().startsWith(org.toLowerCase()));
   const type = eventType(gathering.tags);
 
   return (
@@ -66,13 +70,13 @@ export function GatheringCard({ gathering }: GatheringCardProps) {
           <img src={gathering.image_url} alt="" className="w-full h-full object-cover" />
         </div>
       )}
-      <div className="p-4">
+      <div className={compact ? 'p-4 flex-1 flex flex-col' : 'p-4'}>
         <p className="font-meta uppercase text-xs tracking-wide text-events/100 mb-2">
           {type && <span className="text-[#f5f1e8]">{type} · </span>}
           {formatDateLine(gathering)}
         </p>
-        <h3 className="text-[18px] font-semibold text-[#f5f1e8] leading-snug line-clamp-2 mb-2">{gathering.title}</h3>
-        <p className="text-[13px] text-[#f5f1e8]/60 mb-2">{gathering.organizer}</p>
+        <h3 className={`text-[18px] font-semibold text-[#f5f1e8] leading-snug ${compact ? 'line-clamp-3' : 'line-clamp-2'} mb-2`}>{gathering.title}</h3>
+        {showOrganiser && <p className="text-[13px] text-[#f5f1e8]/60 mb-2">{gathering.organizer}</p>}
         <p className="text-sm text-[#f5f1e8]/60 mb-2">
           <MapPin size={14} className="inline-block -mt-0.5 mr-1 text-events/100" />
           {gathering.location}
@@ -82,7 +86,7 @@ export function GatheringCard({ gathering }: GatheringCardProps) {
             More in {gathering.borough} →
           </a>
         )}
-        <div className="pt-2 flex items-center justify-between gap-2">
+        <div className={`pt-2 flex items-center justify-between gap-2 ${compact ? 'mt-auto' : ''}`}>
           <span className="font-meta text-xs uppercase tracking-wide text-[#f5f1e8]/70">
             {formatCost(gathering.cost)}
           </span>
