@@ -70,6 +70,33 @@ function cwStyle(d) {
   return ` style="--cw:${c.cw}; --cw-rgb:${c.rgb}; --cw-glow-rgb:${c.glowRgb ?? c.rgb}; --cw-tint:${c.tint}; --cw-glow:${c.glow}; --cw-row:${c.row ?? 0.28}${c.glowW ? `; --cw-glow-w:${c.glowW}; --cw-glow-h:${c.glowH}` : ''}${c.glowEnd ? `; --cw-glow-end:${c.glowEnd}` : ''}"`;
 }
 
+// Membership (Rob, 29 Dec 2026: "roll out membership promotion to all local borough pages"). One copy
+// for every page, straight under the hero (after a featured event, if there is one). The terms are the
+// ones on commons.blkoutuk.com/join: change them there first, then here. The First Wave row hides
+// itself after 31 January 2027, so the page is never out of date between rebuilds.
+function membershipBlock(d, place) {
+  const url = (path) => `https://commons.blkoutuk.com/${path}?utm_source=local-${esc(d.slug)}&amp;utm_medium=web&amp;utm_campaign=membership`;
+  return `<section class="feature member" id="membership" aria-labelledby="mb-h">
+  <div class="ft-head">
+    <p class="ft-kicker">Membership is open</p>
+    <h2 id="mb-h" class="ft-h">Join BLKOUT<span class="ft-sub">One member, one vote.</span></h2>
+    <p class="ft-lede">BLKOUT is a co-operative, owned by its members: Black queer men across the UK, ${esc(place)} included.</p>
+  </div>
+  <div class="ft-text">
+    <ul class="ft-rooms">
+      <li><span class="ft-time">&pound;20</span><span>&pound;10 to join and &pound;10 for your first year. Then &pound;10&nbsp;a&nbsp;year.</span></li>
+      <li><span class="ft-time">Or in kind</span><span>Time, skills or something the collective can use, worth about &pound;20. Zeffy, our payment service, takes &pound;1 at checkout.</span></li>
+      <li id="mb-wave"><span class="ft-time">By 31 Jan</span><span>Everyone we admit by 31 January 2027 is a First&nbsp;Wave member.</span></li>
+    </ul>
+    <div class="ft-ctas"><a class="ft-btn" href="${url('join')}" rel="noopener">Join BLKOUT &rarr;</a></div>
+    <p class="ft-note">For Black queer men aged 16 or over. Two directors review every application. <a href="${url('expect')}" rel="noopener">What you can expect from us</a></p>
+  </div>
+  <script>if (Date.now() >= Date.UTC(2027, 1, 1)) document.getElementById('mb-wave').remove();</script>
+</section>
+
+`;
+}
+
 function localNews(slug) {
   const lead = 'Every gathering on our calendar now links to the local page for where it&rsquo;s happening, and gatherings that have happened keep their page.';
   const tail =
@@ -594,6 +621,7 @@ ${d.neighbours
         <li><strong>Where things actually start.</strong> Occasions, groups, and the knowledge that never gets written down — passed man to man, the way it always has been.</li>
         <li><strong>Owned by us.</strong> <a href="https://blkoutuk.com/membership?utm_source=borough-door" rel="noopener">A co-operative</a> with an asset lock: what we build together stays ours, and passes to the men who come after.</li>
       </ul>
+      <p>BLKOUTHUB is our app. Using it doesn&rsquo;t make you a member of the co-operative: <a href="#membership">membership is separate</a>, and it&rsquo;s open now.</p>
       <a class="ghost" href="https://blkouthub.com/?utm_source=borough-door&utm_campaign=${esc(d.slug)}" rel="noopener">Join BLKOUTHUB</a>
       <div class="aivor">
         <p>And don't just read about <strong>AIvor</strong> — talk with him. Our own voice, named for the man whose name is over every door. Ask him about BLKOUT, about Black queer life, about ${esc(boroughWord)} — he answers.</p>
@@ -824,6 +852,12 @@ ${d.noindex ? '<meta name="robots" content="noindex,nofollow">\n' : ''}<meta pro
   .ft-head{grid-column:1 / -1}
   .ft-h{margin-bottom:0}
   .ft-img{width:100%; height:auto; display:block}
+  .member .ft-head{grid-column:auto}
+  .member .ft-lede, .member .ft-rooms li{text-wrap:pretty}
+  .member .ft-note{font-size:1rem}
+  @media (max-width:860px){ .member{padding:1.2rem; row-gap:.9rem} .member .ft-kicker{margin-bottom:.4rem} .member .ft-lede{margin-top:.7rem; line-height:1.5}
+    .member .ft-rooms{margin-bottom:1rem} .member .ft-rooms li{padding:.5rem 0; line-height:1.4} .member .ft-ctas a{width:100%; justify-content:center} .member .ft-note{line-height:1.5} }
+  .member .ft-lede{margin:1.2rem 0 0}
   header.hero:has(+ .feature){min-height:0; padding-bottom:2rem}
   @media (max-width:860px){ .feature{grid-template-columns:1fr; padding:1.4rem; row-gap:1.2rem} .ft-img{order:-1} .ft-rooms li{grid-template-columns:1fr; gap:.1rem} }
   .local-news .why{display:block; margin-top:.4em}
@@ -1474,7 +1508,7 @@ ${
   <p class="standfirst">${esc(d.hero.standfirst)}</p>
 </header>
 
-${featureBlock(d)}${
+${featureBlock(d)}${membershipBlock(d, boroughWord)}${
   d.hero.standfirstMore
     ? `<p class="standfirst-more">${esc(d.hero.standfirstMore)}</p>\n\n`
     : ''
